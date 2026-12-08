@@ -136,17 +136,6 @@ veya GitHub sayfasında sarı **"Compare & pull request"** butonuna bas. Lead ko
 | `CONFLICT` yazdı | Panik yok. Lead'e yaz, beraber çözülür. |
 | `make: command not found` | Kurulum adım 4'ü yap. |
 
-### Takvim
-
-| Tarih | Ne |
-|---|---|
-| 9 Ara | Report 1 (iş bölümü) |
-| 9–14 Ara | Herkes kendi dosyasını yazar, PR açar |
-| 15–17 Ara | Birleştirme ve test |
-| 17 Ara | Report 2 (ilerleme) |
-| 18–24 Ara | Hata düzeltme, uç durumlar |
-| 25 Ara | Teslim (lead YULEARN'e yükler) |
-
 ---
 
 ## English
@@ -280,14 +269,3 @@ or press the yellow **"Compare & pull request"** button on the GitHub page. The 
 | I worked on `main` by mistake | `git switch -c parser-new` (your changes move to a new branch), then tell the lead. |
 | It says `CONFLICT` | Don't panic. Message the lead and solve it together. |
 | `make: command not found` | Do setup step 4. |
-
-### Schedule
-
-| Date | What |
-|---|---|
-| Dec 9 | Report 1 (work sharing) |
-| Dec 9–14 | Everyone writes their own file and opens a PR |
-| Dec 15–17 | Merge and test |
-| Dec 17 | Report 2 (progress) |
-| Dec 18–24 | Bug fixes, edge cases |
-| Dec 25 | Submission (lead uploads to YULEARN) |
