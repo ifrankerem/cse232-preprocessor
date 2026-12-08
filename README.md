@@ -108,11 +108,27 @@ make                         # 3. derleniyor mu?
 ./P232 tests/myCprog.c       # 4. expanded.c oluştu mu?
 gcc expanded.c -o expanded && ./expanded   # 5. çıktı doğru mu?
 git add parser.c             # 6. SADECE kendi dosyanı ekle
-git commit -m "parser: @int satırını parse et"
+git commit -m "feat(parser): parse @int directive"
 git push                     # 7. GitHub'a gönder
 ```
 
 Branch'ine ilk kez push ediyorsan `git push -u origin parser` yaz.
+
+### Commit mesajları
+
+Kalıp: `tür(kapsam): kısa açıklama`. Açıklama İngilizce, küçük harf, emir kipi, sonunda nokta yok.
+
+| Tür | Ne zaman | Örnek |
+|---|---|---|
+| `feat` | Yeni özellik | `feat(parser): parse @arith directive` |
+| `fix` | Hata düzeltme | `fix(gen-ops): use double for column average` |
+| `refactor` | Davranış aynı, kod düzenlendi | `refactor(gen-table): split gen_read loops` |
+| `test` | Test dosyaları | `test: add two-table input` |
+| `docs` | README, doküman | `docs: fix setup step` |
+| `chore` | Makefile, script, .gitignore | `chore(build): add table.c to Makefile` |
+
+Kapsam: Kişi 1 `main` / `table` / `build`, Kişi 2 `parser`, Kişi 3 `gen-table`, Kişi 4 `gen-ops`.
+**PR başlığı da aynı kalıpla yazılır**, çünkü PR'lar squash ile birleştirilir ve `main`'de görünen mesaj PR başlığıdır.
 
 ### Pull Request (PR) açma
 
@@ -242,11 +258,27 @@ make                         # 3. does it compile?
 ./P232 tests/myCprog.c       # 4. was expanded.c created?
 gcc expanded.c -o expanded && ./expanded   # 5. is the output right?
 git add parser.c             # 6. add ONLY your own file
-git commit -m "parser: parse @int line"
+git commit -m "feat(parser): parse @int directive"
 git push                     # 7. send it to GitHub
 ```
 
 The first time you push your branch, use `git push -u origin parser`.
+
+### Commit messages
+
+Pattern: `type(scope): short description`. Description in English, lowercase, imperative, no trailing period.
+
+| Type | When | Example |
+|---|---|---|
+| `feat` | New feature | `feat(parser): parse @arith directive` |
+| `fix` | Bug fix | `fix(gen-ops): use double for column average` |
+| `refactor` | Same behavior, cleaner code | `refactor(gen-table): split gen_read loops` |
+| `test` | Test files | `test: add two-table input` |
+| `docs` | README, documents | `docs: fix setup step` |
+| `chore` | Makefile, scripts, .gitignore | `chore(build): add table.c to Makefile` |
+
+Scope: Person A `main` / `table` / `build`, B `parser`, C `gen-table`, D `gen-ops`.
+**PR titles use the same pattern**, because PRs are squash-merged and the PR title becomes the commit message on `main`.
 
 ### Opening a Pull Request (PR)
 
