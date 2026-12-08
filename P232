@@ -1,0 +1,8 @@
+#!/bin/sh
+if [ $# -ne 1 ]; then
+    echo "Usage: P232 file.c" >&2
+    exit 1
+fi
+DIR=$(dirname "$0")
+make -s -C "$DIR" pp || exit 1
+"$DIR/pp" "$1"
