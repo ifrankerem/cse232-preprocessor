@@ -52,8 +52,8 @@ Herkes **yalnızca kendi dosyasında** çalışır. Böylece kimse kimsenin kodu
 
 | Kişi | Branch | Dosya | Görev |
 |---|---|---|---|
-| A — Lead | `driver` | `main.c`, `pp.h`, `Makefile`, `P232`, `tests/` | Dosyayı satır satır okur. `@` satırlarını parser'a verir ve doğru `gen_*` fonksiyonunu çağırır. Diğer satırları kopyalar. Entegrasyon ve raporlar. |
-| B | `parser` | `parser.c` | `parse_line`: bir `@` satırını parçalayıp `struct ParseTable` içine yazar. `@int` görünce tabloyu kaydeder. `find_table` ve `col_index` fonksiyonları. |
+| A — Lead | `driver` | `main.c`, `table.c`, `pp.h`, `Makefile`, `P232`, `tests/` | Dosyayı satır satır okur. `@` satırlarını parser'a verir, `@int` görünce tabloyu `register_table` ile kaydeder ve doğru `gen_*` fonksiyonunu çağırır. Diğer satırları kopyalar. Tablo kaydı (`register_table`, `find_table`, `col_index`). Entegrasyon ve raporlar. |
+| B | `parser` | `parser.c` | `parse_line`: bir `@` satırını parçalayıp `struct ParseTable` içine yazar. |
 | C | `gen-table` | `gen_table.c` | `gen_int`, `gen_read`, `gen_print`, `gen_init` |
 | D | `gen-ops` | `gen_ops.c` | `gen_arith`, `gen_colsum`, `gen_colaver` |
 
@@ -197,8 +197,8 @@ Everyone works **only in their own file**. That way nobody breaks anyone else's 
 
 | Person | Branch | File | Task |
 |---|---|---|---|
-| A — Lead | `driver` | `main.c`, `pp.h`, `Makefile`, `P232`, `tests/` | Reads the file line by line, hands `@` lines to the parser and calls the right `gen_*` function, copies other lines. Integration and reports. |
-| B | `parser` | `parser.c` | `parse_line`: splits one `@` line into a `struct ParseTable`. Registers the table on `@int`. `find_table` and `col_index`. |
+| A — Lead | `driver` | `main.c`, `table.c`, `pp.h`, `Makefile`, `P232`, `tests/` | Reads the file line by line, hands `@` lines to the parser, registers the table with `register_table` on `@int`, calls the right `gen_*` function, copies other lines. Table registry (`register_table`, `find_table`, `col_index`). Integration and reports. |
+| B | `parser` | `parser.c` | `parse_line`: splits one `@` line into a `struct ParseTable`. |
 | C | `gen-table` | `gen_table.c` | `gen_int`, `gen_read`, `gen_print`, `gen_init` |
 | D | `gen-ops` | `gen_ops.c` | `gen_arith`, `gen_colsum`, `gen_colaver` |
 

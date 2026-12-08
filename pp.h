@@ -28,6 +28,8 @@ struct TableInfo {
 };
 
 int parse_line(const char *line, struct ParseTable *pt);
+
+int register_table(const struct ParseTable *pt);
 struct TableInfo *find_table(const char *name);
 int col_index(const char *table, const char *col);
 
