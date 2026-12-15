@@ -1,0 +1,15 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build (warnings are errors)
+        run: make CFLAGS="-Wall -Wextra -std=c99 -Werror"
+      - name: Tests
+        run: tests/run.sh
