@@ -12,7 +12,7 @@ void gen_int(FILE *out, const struct ParseTable *pt)
         fprintf(out, "\"%s\"", pt->colnames[i]);
     }
     fprintf(out, "};\n");
-    fprintf(out, "int %s_nrows = %d, %s_ncols = %d;\n", t, pt->nrows, t, pt->ncols);
+    fprintf(out, "in t %s_nrows = %d, %s_ncols = %d;\n", t, pt->nrows, t, pt->ncols);
     fprintf(out, "int %s[%d][%d];\n", t, pt->nrows, pt->ncols);
 }
 
